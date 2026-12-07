@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tools | Napkin Vault: Browser, Desktop &amp; CLI Vaults</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <!-- Criteria comments -->
+    <!-- Header landmark and Flexbox navigation: flex rules for .site-header and .nav-list in css/styles.css -->
+    <!-- Grid primary layout: .page-grid uses CSS Grid (grid-template-columns) in css/styles.css -->
+    <!-- Responsive: content-driven @media (min-width: 48rem) breakpoint in css/styles.css switches nav and grid to wide layout -->
+    <!-- Tools page uses a Grid two-column layout: .tools-layout adds a sidebar column in css/styles.css -->
+    <div class="brand">
+      <a href="index.html" class="logo-link">
+        <img src="images/logo.png" alt="Napkin Vault logo" width="104" height="104">
+        <span>Napkin Vault</span>
+      </a>
+    </div>
+    <nav aria-label="Primary Navigation">
+      <ul class="nav-list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="tools.html" aria-current="page">Tools</a></li>
+        <li><a href="how-it-works.html">How It Works</a></li>
+        <li><a href="beta.html">Beta</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Uses .tools-layout to gain a sidebar column above 768px -->
+  <main class="page-grid tools-layout">
+    <div class="tools-main">
+      <section>
+        <h1>Three Tools, One Local-First Philosophy</h1>
+        <p>Every tool in the suite shares the same offline guarantee: your passphrase never leaves your device, and your data remains in portable files you control.</p>
+      </section>
+
+      <!-- Flexbox Row of Tool Cards -->
+      <section class="card-row" aria-label="Suite Tools">
+        <article class="tool-card">
+          <h2>Browser Vault</h2>
+          <p>Runs locally inside any modern web browser with zero installation. Ideal for portable, quick encrypted notes on any device.</p>
+          <p><span class="crypto-tag">Zero Install</span></p>
+        </article>
+
+        <article class="tool-card">
+          <h2>Desktop Vault</h2>
+          <p>A dedicated Python desktop edition featuring automatic local saves and a distraction-free writing environment.</p>
+          <p><span class="crypto-tag">Local Autosave</span></p>
+        </article>
+
+        <article class="tool-card">
+          <h2>Folder Sealer</h2>
+          <p>A lightweight command-line utility built to encrypt and seal entire project directories into single portable archives.</p>
+          <p><span class="crypto-tag">CLI Workflow</span></p>
+        </article>
+      </section>
+
+      <!-- Accessible Comparison Data Table -->
+      <section>
+        <h2>Tool Specification Comparison</h2>
+        <table>
+          <caption>Comparison of platform, storage format, security model, and primary use across the three tools</caption>
+          <thead>
+            <tr>
+              <th scope="col">Feature</th>
+              <th scope="col">Browser Vault</th>
+              <th scope="col">Desktop Vault</th>
+              <th scope="col">Folder Sealer</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Platform</th>
+              <td>Any modern browser</td>
+              <td>Windows, macOS, Linux</td>
+              <td>Command-line terminal</td>
+            </tr>
+            <tr>
+              <th scope="row">Storage Format</th>
+              <td>Single portable vault file</td>
+              <td>Local encrypted notebook</td>
+              <td>Sealed directory archive</td>
+            </tr>
+            <tr>
+              <th scope="row">Key Derivation</th>
+              <td>Memory-hard passphrase KDF</td>
+              <td>Memory-hard passphrase KDF</td>
+              <td>Memory-hard passphrase KDF</td>
+            </tr>
+            <tr>
+              <th scope="row">Encryption</th>
+              <td>Authenticated symmetric</td>
+              <td>Authenticated symmetric</td>
+              <td>Authenticated symmetric</td>
+            </tr>
+            <tr>
+              <th scope="row">Best Use</th>
+              <td>Travel &amp; zero-install access</td>
+              <td>Daily private note-taking</td>
+              <td>Archiving sensitive folders</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+
+    <!-- Responsive Sidebar (Stacks below on mobile, sits right on >768px) -->
+    <aside class="tools-sidebar">
+      <h2>Release Status</h2>
+      <p>All three tools are currently in private testing. Source code remains closed during pre-release auditing.</p>
+      <ul>
+        <li><strong>Network Calls:</strong> 0</li>
+        <li><strong>Telemetry:</strong> None</li>
+        <li><strong>Accounts:</strong> Not required</li>
+      </ul>
+      <p><a href="beta.html" class="btn-primary">Join Beta Waitlist</a></p>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Napkin Vault. Built for local first privacy. reBuilt by Misko </p>
+  </footer>
+
+</body>
+</html>

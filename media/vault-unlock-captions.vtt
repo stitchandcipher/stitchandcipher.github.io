@@ -1,0 +1,13 @@
+WEBVTT
+
+00:03.000 --> 00:11.000
+Opening the local encrypted vault file directly from disk with Wi-Fi turned off.
+
+00:11.000 --> 00:21.000
+Entering the vault passphrase into memory. No network requests are sent.
+
+00:21.000 --> 00:35.000
+Viewing and editing a fabricated sample note inside the writer's workspace.
+
+00:35.000 --> 00:48.000
+Locking the vault and verifying the encrypted file saved directly on the local drive.

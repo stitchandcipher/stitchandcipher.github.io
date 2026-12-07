@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Beta Signup | Napkin Vault: Early Access &amp; FAQ</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <!-- Criteria comments -->
+    <!-- Header landmark and Flexbox navigation: flex rules for .site-header and .nav-list in css/styles.css -->
+    <!-- Grid primary layout: .page-grid uses CSS Grid (grid-template-columns) in css/styles.css -->
+    <!-- Accessible form below: every control has a visible label, required fields marked with asterisk (*) in instructions -->
+    <!-- Responsive: content-driven @media (min-width: 48rem) breakpoint in css/styles.css switches nav and grid to wide layout -->
+    <div class="brand">
+      <a href="index.html" class="logo-link">
+        <img src="images/logo.png" alt="Napkin Vault logo" width="104" height="104">
+        <span>Napkin Vault</span>
+      </a>
+    </div>
+    <nav aria-label="Primary Navigation">
+      <ul class="nav-list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="tools.html">Tools</a></li>
+        <li><a href="how-it-works.html">How It Works</a></li>
+        <li><a href="beta.html" aria-current="page">Beta</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="page-grid">
+    <section>
+      <h1>Request Early Beta Access</h1>
+      <p>Interested in testing the suite before public release? Register below to receive a single notification when builds open. Required fields are marked with an asterisk (*).</p>
+
+      <!-- Accessible HTML Form (No backend required per rubric) -->
+      <form class="beta-form" action="#" method="post">
+        <div class="form-group">
+          <label for="user-name">Name or Alias *</label>
+          <input type="text" id="user-name" name="user_name" required placeholder="e.g., Alex">
+        </div>
+
+        <div class="form-group">
+          <label for="user-email">Email Address (for release invite only) *</label>
+          <input type="email" id="user-email" name="user_email" required placeholder="you@example.com">
+        </div>
+
+        <div class="form-group">
+          <label for="primary-tool">Which tool are you most interested in? *</label>
+          <select id="primary-tool" name="primary_tool" required>
+            <option value="">-- Select a tool --</option>
+            <option value="browser">Browser Vault (Zero-Install Web)</option>
+            <option value="desktop">Desktop Vault (Python Autosave)</option>
+            <option value="cli">Folder Sealer (Command-Line)</option>
+            <option value="all">Full Three-Tool Suite</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="os-platform">Primary Operating System</label>
+          <input type="text" id="os-platform" name="os_platform" placeholder="Windows, macOS, Linux, etc.">
+        </div>
+
+        <div class="form-group">
+          <label for="use-case">What problem are you hoping to solve? (Optional)</label>
+          <textarea id="use-case" name="use_case" rows="4" placeholder="Tell us about your offline workflow..."></textarea>
+        </div>
+
+        <div>
+          <button type="submit" class="btn-primary">Join Beta List</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Honest FAQ Section -->
+    <section>
+      <h2>Honest FAQ</h2>
+      <article class="tool-card">
+        <h3>What happens if I forget my passphrase?</h3>
+        <p>Your notes stay locked forever. There are no accounts, cloud backups, or master keys. Nobody, not even us, can reset it for you. (So, please don't ask) Write it down somewhere safe, offline.</p>
+      </article>
+      <article class="tool-card">
+        <h3>Does the app sync across my phone and laptop?</h3>
+        <p>Only if you move the file yourself. You own the encrypted vault file, so toss it on a USB drive or your own backup folder whenever you want.</p>
+      </article>
+      <article class="tool-card">
+        <h3>Will my email be shared or used for marketing?</h3>
+        <p>No. Once your build invite goes out, we have zero interest in clogging your inbox.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Napkin Vault. Built for local first privacy. reBuilt by Misko </p>
+  </footer>
+
+</body>
+</html>

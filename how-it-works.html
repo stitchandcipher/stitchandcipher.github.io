@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How It Works | Napkin Vault Security Model</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <!-- Criteria comments -->
+    <!-- Header landmark and Flexbox navigation: flex rules for .site-header and .nav-list in css/styles.css -->
+    <!-- Grid primary layout: .page-grid uses CSS Grid (grid-template-columns) in css/styles.css -->
+    <!-- Data table below: caption, thead, tbody, and th scope in the Threat Model section -->
+    <!-- JS enhancement below: Cloud vs Local First toggle button uses querySelector, named function, addEventListener, classList.toggle, aria-pressed (js/script.js) -->
+    <!-- No-JS fallback: local-first text is visible by default; the button simply reveals the cloud view when JS runs -->
+    <!-- Responsive: content-driven @media (min-width: 48rem) breakpoint in css/styles.css switches nav and grid to wide layout -->
+    <div class="brand">
+      <a href="index.html" class="logo-link">
+        <!-- Updated to 104x104 so logo is clearly visible in the header -->
+        <img src="images/logo.png" alt="Napkin Vault logo" width="104" height="104">
+        <span>Napkin Vault</span>
+      </a>
+    </div>
+    <nav aria-label="Primary Navigation">
+      <ul class="nav-list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="tools.html">Tools</a></li>
+        <li><a href="how-it-works.html" aria-current="page">How It Works</a></li>
+        <li><a href="beta.html">Beta</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="page-grid">
+    <section class="intro-block">
+      <h1>Your Storage, Your Keys</h1>
+      <p>Every tool in the suite operates with zero network requests. When you lock a note or seal a folder, encryption happens locally on your hardware before a single byte touches your disk.</p>
+    </section>
+
+    <!-- Interactive Data-Flow Diagram (Defaults to Local First when JS is off) -->
+    <section class="diagram-section" aria-labelledby="flow-heading">
+      <div class="diagram-header">
+        <h2 id="flow-heading">Data Flow Comparison</h2>
+        <button type="button" id="flow-toggle-btn" class="btn-toggle" aria-pressed="false">
+          Switch to Cloud Model View
+        </button>
+      </div>
+
+      <!-- JS toggles the "is-cloud-mode" class on this container -->
+      <div id="data-flow-diagram" class="flow-container local-mode">
+        <div class="flow-step">
+          <h3>1. Your Device</h3>
+          <p class="local-text">You type a note and enter your passphrase in memory.</p>
+          <p class="cloud-text">You type a note into a web or synced client.</p>
+        </div>
+        <div class="flow-arrow" aria-hidden="true">&rarr;</div>
+        <div class="flow-step">
+          <h3>2. Processing</h3>
+          <p class="local-text">Key derivation and encryption run 100% offline.</p>
+          <p class="cloud-text">Data is transmitted over the internet to vendor servers.</p>
+        </div>
+        <div class="flow-arrow" aria-hidden="true">&rarr;</div>
+        <div class="flow-step">
+          <h3>3. Storage</h3>
+          <p class="local-text">Encrypted file saves directly to your local drive. Nothing leaves.</p>
+          <p class="cloud-text">Stored on third-party infrastructure with account metadata.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Semantic Threat vs. Defense Data Table -->
+    <section class="table-section">
+      <h2>Threat Model &amp; Defenses</h2>
+      <table>
+        <caption>How Our Vaults respond to common privacy and data-loss threats</caption>
+        <thead>
+          <tr>
+            <th scope="col">Potential Threat</th>
+            <th scope="col">How Our Vaults Answer It</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Cloud Server Breach</th>
+            <td>Hard to breach a cloud server that doesn't exist. Your files never leave your own drive.</td>
+          </tr>
+          <tr>
+            <th scope="row">Silent Telemetry &amp; Tracking</th>
+            <td>Zero network requests. We don't know who you are or what you write, and frankly, we prefer it that way.</td>
+          </tr>
+          <tr>
+            <th scope="row">Weak or Shared Passwords</th>
+            <td>The math will guard your vault, but it cannot stop you from picking <code>password123</code> or using a sticky note.</td>
+          </tr>
+          <tr>
+            <th scope="row">Forgotten Passphrase</th>
+            <td>No reset link, no backdoor, no rescue squad. Without your passphrase, even we couldn't unlock it if you paid us.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Napkin Vault. Built for local first privacy. reBuilt by Misko </p>
+  </footer>
+
+</body>
+</html>

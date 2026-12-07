@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home | Napkin Vault: Offline-First Encrypted Tools</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <!-- Criteria comments -->
+    <!-- Header landmark and Flexbox navigation: flex rules for .site-header and .nav-list in css/styles.css -->
+    <!-- Grid primary layout: .page-grid uses CSS Grid (grid-template-columns) in css/styles.css -->
+    <!-- Media elements: video plus track captions below; see the media section comment -->
+    <!-- Responsive: content-driven @media (min-width: 48rem) breakpoint in css/styles.css switches nav and grid to wide layout -->
+    <div class="brand">
+      <a href="index.html" class="logo-link">
+        <img src="images/logo.png" alt="Napkin Vault logo" width="104" height="104">
+        <span>Napkin Vault</span>
+      </a>
+    </div>
+    <nav aria-label="Primary Navigation">
+      <ul class="nav-list">
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="tools.html">Tools</a></li>
+        <li><a href="how-it-works.html">How It Works</a></li>
+        <li><a href="beta.html">Beta</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="page-grid">
+
+    <section class="hero-section">
+      <h1>Your Storage. Your Keys. Zero Network.</h1>
+      <p>A focused suite of offline first encrypted utilities built for people who want their notes and files stored locally, never synced to third-party cloud servers.</p>
+      <p>
+        <a href="beta.html" class="btn-primary">Request Beta Access</a>
+        <a href="tools.html" class="btn-primary">Explore the Three Tools</a>
+      </p>
+    </section>
+
+    <section class="card-row" aria-label="Privacy Contrast">
+      <article class="tool-card">
+        <h2>Standard Cloud Notes</h2>
+        <ul>
+          <li>Notes transmit across external servers.</li>
+          <li>Requires an email, password, and vendor account.</li>
+          <li>Usage metadata and telemetry are logged remotely.</li>
+        </ul>
+      </article>
+      <article class="tool-card">
+        <h2>Napkin Vault Local First</h2>
+        <ul>
+          <li>Zero network requests, works on air-gapped machines.</li>
+          <li>No accounts, no sign-ins, and no subscriptions.</li>
+          <li>Encrypted files stay strictly on your own drive.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section>
+      <h2>Designed for Calm, Distraction-Free Work</h2>
+      <figure>
+        <img src="images/desktop-vault-demo.png" alt="Staged screenshot of the Napkin Vault workspace showing an unlocked demo note with local file status">
+        <figcaption>Demo workspace displaying fabricated sample notes encrypted locally on disk.</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2>60-Second Vault Unlock Walkthrough</h2>
+      <video controls preload="metadata" poster="images/video-poster.png">
+        <source src="media/vault-unlock-demo.mp4" type="video/mp4">
+        <track kind="captions" src="media/vault-unlock-captions.vtt" srclang="en" label="English Captions" default>
+        Your browser does not support HTML5 video.
+      </video>
+      <details>
+        <summary>Read Video Transcript</summary>
+        <p>[0:00] Napkin Vault intro card. [0:03] Opening the local vault file directly from disk with Wi-Fi disabled. [0:11] Entering the vault passphrase in memory. [0:21] Viewing and editing a sample note offline in the writer's workspace. [0:35] Locking the vault and verifying the encrypted file on disk. [0:48] Closing Napkin Vault card.</p>
+      </details>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Napkin Vault. Built for local first privacy. reBuilt by Misko</p>
+  </footer>
+
+</body>
+</html>
