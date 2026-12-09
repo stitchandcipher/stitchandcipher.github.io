@@ -514,3 +514,16 @@
        transform: none;
      }
    }
+
+   /* 16. Mobile table containment: wide comparison tables must not stretch
+      the page grid or push the header off-center on phones. */
+   .tools-main {
+     min-width: 0;
+     overflow-x: auto;
+   }
+
+   table {
+     display: block;
+     overflow-x: auto;
+     white-space: nowrap;
+   }
