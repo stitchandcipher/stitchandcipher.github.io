@@ -10,7 +10,7 @@
 <body>
 
   <header class="site-header">
-    <!-- Criteria comments -->
+    <!-- Implementation notes -->
     <!-- Header landmark and Flexbox navigation: flex rules for .site-header and .nav-list in css/styles.css -->
     <!-- Grid primary layout: .page-grid uses CSS Grid (grid-template-columns) in css/styles.css -->
     <!-- Media elements: video plus track captions below; see the media section comment -->
@@ -33,7 +33,10 @@
 
   <main class="page-grid">
 
-    <section class="hero-section">
+        <!-- Hero section: primary call-to-action block introducing the
+         local-first storage pitch. Links route visitors to the tool
+         catalog (tools.html) and the beta signup (beta.html). -->
+<section class="hero-section">
       <h1>Your Storage. Your Keys. Zero Network.</h1>
       <p>A focused suite of offline first encrypted utilities built for people who want their notes and files stored locally, never synced to third-party cloud servers.</p>
       <p>
@@ -42,7 +45,10 @@
       </p>
     </section>
 
-    <section class="card-row" aria-label="Privacy Contrast">
+        <!-- Contrast cards: side-by-side Flexbox comparison of standard
+         cloud storage versus the local-first model (see styles.css
+         section 8, Centered Flexbox Tool Cards). -->
+<section class="card-row" aria-label="Privacy Contrast">
       <article class="tool-card">
         <h2>Standard Cloud Notes</h2>
         <ul>
@@ -71,7 +77,11 @@
 
     <section>
       <h2>60-Second Vault Unlock Walkthrough</h2>
-      <video controls preload="metadata" poster="images/video-poster.png">
+            <!-- Media element: local demonstration video with a poster image
+           (shown before playback) and an English captions track marked
+           default for accessibility. A <details> transcript follows as
+           a text fallback. -->
+<video controls preload="metadata" poster="images/video-poster.png">
         <source src="media/vault-unlock-demo.mp4" type="video/mp4">
         <track kind="captions" src="media/vault-unlock-captions.vtt" srclang="en" label="English Captions" default>
         Your browser does not support HTML5 video.
@@ -84,7 +94,9 @@
 
   </main>
 
-  <footer class="site-footer">
+    <!-- Footer landmark: shared across every page (see styles.css
+       section 13). -->
+<footer class="site-footer">
     <p>&copy; 2026 Napkin Vault. Built for local first privacy. reBuilt by Misko</p>
   </footer>
 
