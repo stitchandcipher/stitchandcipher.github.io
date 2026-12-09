@@ -10,7 +10,7 @@
 <body>
 
   <header class="site-header">
-    <!-- Criteria comments -->
+    <!-- Implementation notes -->
     <!-- Header landmark and Flexbox navigation: flex rules for .site-header and .nav-list in css/styles.css -->
     <!-- Grid primary layout: .page-grid uses CSS Grid (grid-template-columns) in css/styles.css -->
     <!-- Data table below: caption, thead, tbody, and th scope in the Threat Model section -->
@@ -41,7 +41,12 @@
     </section>
 
     <!-- Interactive Data-Flow Diagram (Defaults to Local First when JS is off) -->
-    <section class="diagram-section" aria-labelledby="flow-heading">
+        <!-- Interactive diagram: the JavaScript toggle (js/script.js)
+         switches this section between the Local-First and Cloud data-flow
+         views by toggling the "is-cloud-mode" class. The .local-text and
+         .cloud-text paragraphs inside each flow step swap visibility via
+         CSS (styles.css section 10). -->
+<section class="diagram-section" aria-labelledby="flow-heading">
       <div class="diagram-header">
         <h2 id="flow-heading">Data Flow Comparison</h2>
         <button type="button" id="flow-toggle-btn" class="btn-toggle" aria-pressed="false">
@@ -72,7 +77,12 @@
     </section>
 
     <!-- Semantic Threat vs. Defense Data Table -->
-    <section class="table-section">
+        <!-- Threat model table: lists realistic risks and the design
+         decision that defends against each one. Text wraps normally
+         at narrow widths (standard table styling, styles.css
+         section 11; the horizontal-scroll exception applies only to
+         the tools comparison table). -->
+<section class="table-section">
       <h2>Threat Model &amp; Defenses</h2>
       <table>
         <caption>How Our Vaults respond to common privacy and data-loss threats</caption>
