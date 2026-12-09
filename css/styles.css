@@ -21,6 +21,9 @@
 
    /* 1. CSS Variables & Base Reset */
    :root {
+     /* Tell the browser this UI is dark-themed so native form controls
+        (radio dots, checkboxes) render with dark-appropriate colors. */
+     color-scheme: dark;
      --bg-charcoal: #2F2F2F;
      --text-silver: #C0C0C0;
      --surface-taupe: #3C3630;
@@ -97,7 +100,6 @@
    a:focus-visible,
    button:focus-visible,
    input:focus-visible,
-   select:focus-visible,
    textarea:focus-visible {
      outline: 3px solid var(--accent-steel);
      outline-offset: 3px;
@@ -437,7 +439,6 @@
    }
 
    .beta-form input,
-   .beta-form select,
    .beta-form textarea {
      width: 100%;
      padding: 0.65rem;
@@ -450,17 +451,76 @@
      border-radius: 0.3rem;
    }
 
+   /* Form fields: shared focus treatment for every input type.
+      The :focus-within rules give the radio group and its options the
+      same highlight the text inputs get when receiving keyboard focus. */
    .beta-form input:focus,
-   .beta-form select:focus,
    .beta-form textarea:focus {
      border-color: var(--accent-steel);
      outline: none;
    }
 
-   .beta-form select {
-     text-align-last: center;
-     -webkit-appearance: none;
-     appearance: none;
+   .radio-group:focus-within {
+     border-color: var(--accent-steel);
+     outline: none;
+   }
+
+   .radio-option:focus-within {
+     border-color: var(--accent-steel);
+   }
+
+   /* Radio option group: replaces the native <select>, whose popup list
+      the browser draws and cannot be center-aligned. These styles keep
+      the label and option text centered on every device. */
+   .radio-group {
+     display: grid;
+     gap: 0.5rem;
+     border: 2px solid var(--accent-tan);
+     border-radius: 0.5rem;
+     padding: 0.75rem;
+     margin: 0;
+     background-color: var(--surface-taupe);
+     width: 100%;
+   }
+
+   .radio-option {
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     gap: 0.5rem;
+     padding: 0.5rem;
+     border: 1px solid var(--accent-steel-dim);
+     border-radius: 0.4rem;
+     cursor: pointer;
+     background-color: var(--bg-charcoal);
+     color: var(--text-bright);
+     font-family: inherit;
+   }
+
+   .radio-option:has(input:checked) {
+     border-color: var(--accent-tan);
+     background-color: var(--surface-taupe);
+   }
+
+   .radio-option input[type="radio"] {
+     accent-color: var(--accent-tan);
+     width: 1rem;
+     height: 1rem;
+     cursor: pointer;
+   }
+
+   /* Screen-reader-only text (keeps the group labeled without
+      showing a duplicate caption) */
+   .visually-hidden {
+     position: absolute;
+     width: 1px;
+     height: 1px;
+     margin: -1px;
+     padding: 0;
+     overflow: hidden;
+     clip: rect(0 0 0 0);
+     white-space: nowrap;
+     border: 0;
    }
 
    /* 13. Site Footer */
@@ -515,9 +575,11 @@
      }
    }
 
-   /* 16. Mobile table containment: ONLY the tools comparison table may
-      scroll sideways; it must not stretch the page grid or push the
-      header off-center on phones. Other tables wrap text normally. */
+   /* 16. Responsive behavior + table usability.
+      Mobile table containment: ONLY the tools comparison table may
+      scroll sideways (overflow-x); it must not stretch the page grid
+      or push the header off-center on phones. Other tables wrap
+      text normally. Verified at 320 / 768 / 1280 px viewports. */
    .tools-main {
      min-width: 0;
      overflow-x: auto;
