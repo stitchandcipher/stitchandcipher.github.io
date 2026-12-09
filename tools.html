@@ -10,7 +10,7 @@
 <body>
 
   <header class="site-header">
-    <!-- Criteria comments -->
+    <!-- Implementation notes -->
     <!-- Header landmark and Flexbox navigation: flex rules for .site-header and .nav-list in css/styles.css -->
     <!-- Grid primary layout: .page-grid uses CSS Grid (grid-template-columns) in css/styles.css -->
     <!-- Responsive: content-driven @media (min-width: 48rem) breakpoint in css/styles.css switches nav and grid to wide layout -->
@@ -40,7 +40,10 @@
       </section>
 
       <!-- Flexbox Row of Tool Cards -->
-      <section class="card-row" aria-label="Suite Tools">
+          <!-- Tool cards: three-column Flexbox layout, one card per product
+         (Browser Vault, Desktop Vault, Folder Sealer). Each tag
+         (.crypto-tag) summarizes the tool's platform or storage model. -->
+<section class="card-row" aria-label="Suite Tools">
         <article class="tool-card">
           <h2>Browser Vault</h2>
           <p>Runs locally inside any modern web browser with zero installation. Ideal for portable, quick encrypted notes on any device.</p>
@@ -63,7 +66,11 @@
       <!-- Accessible Comparison Data Table -->
       <section>
         <h2>Tool Specification Comparison</h2>
-        <table>
+                <!-- Comparison table: platform, storage format, security model,
+             and primary use across the three tools. On narrow screens
+             this table scrolls horizontally inside its container instead
+             of stretching the page (see styles.css section 16). -->
+<table>
           <caption>Comparison of platform, storage format, security model, and primary use across the three tools</caption>
           <thead>
             <tr>
@@ -110,7 +117,10 @@
     </div>
 
     <!-- Responsive Sidebar (Stacks below on mobile, sits right on >768px) -->
-    <aside class="tools-sidebar">
+        <!-- Sidebar: complements the main column on wide screens; stacks
+         below it on narrow screens (grid behavior, styles.css
+         sections 6 and 14). -->
+<aside class="tools-sidebar">
       <h2>Release Status</h2>
       <p>All three tools are currently in private testing. Source code remains closed during pre-release auditing.</p>
       <ul>
