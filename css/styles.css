@@ -515,14 +515,15 @@
      }
    }
 
-   /* 16. Mobile table containment: wide comparison tables must not stretch
-      the page grid or push the header off-center on phones. */
+   /* 16. Mobile table containment: ONLY the tools comparison table may
+      scroll sideways; it must not stretch the page grid or push the
+      header off-center on phones. Other tables wrap text normally. */
    .tools-main {
      min-width: 0;
      overflow-x: auto;
    }
 
-   table {
+   .tools-main table {
      display: block;
      overflow-x: auto;
      white-space: nowrap;
