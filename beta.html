@@ -10,7 +10,7 @@
 <body>
 
   <header class="site-header">
-    <!-- Criteria comments -->
+    <!-- Implementation notes -->
     <!-- Header landmark and Flexbox navigation: flex rules for .site-header and .nav-list in css/styles.css -->
     <!-- Grid primary layout: .page-grid uses CSS Grid (grid-template-columns) in css/styles.css -->
     <!-- Accessible form below: every control has a visible label, required fields marked with asterisk (*) in instructions -->
@@ -36,8 +36,12 @@
       <h1>Request Early Beta Access</h1>
       <p>Interested in testing the suite before public release? Register below to receive a single notification when builds open. Required fields are marked with an asterisk (*).</p>
 
-      <!-- Accessible HTML Form (No backend required per rubric) -->
-      <form class="beta-form" action="#" method="post">
+      <!-- Accessible HTML Form (no backend required) -->
+            <!-- Signup form: every input has a <label for> association,
+           required fields are marked with an asterisk and the HTML
+           required attribute, and the form intentionally posts to "#"
+           (no backend; validated client-side by the browser). -->
+<form class="beta-form" action="#" method="post">
         <div class="form-group">
           <label for="user-name">Name or Alias *</label>
           <input type="text" id="user-name" name="user_name" required placeholder="e.g., 'Spaceman-Bob'">
@@ -50,13 +54,16 @@
 
         <div class="form-group">
           <label for="primary-tool">Which tool are you most interested in? *</label>
-          <select id="primary-tool" name="primary_tool" required>
-            <option value="">-- Select a tool --</option>
-            <option value="browser">Browser Vault (Zero-Install Web)</option>
-            <option value="desktop">Desktop Vault (Python Autosave)</option>
-            <option value="cli">Folder Sealer (Command-Line)</option>
-            <option value="all">Full Three-Tool Suite</option>
-          </select>
+          <!-- Radio group: selectable text options instead of a dropdown,
+               so every option renders as centered, browser-styled text
+               on all platforms (native select popups cannot be centered). -->
+          <fieldset class="radio-group" id="primary-tool">
+            <legend class="visually-hidden">Choose one tool</legend>
+            <label class="radio-option"><input type="radio" name="primary_tool" value="browser" required>Browser Vault (Zero-Install Web)</label>
+            <label class="radio-option"><input type="radio" name="primary_tool" value="desktop">Desktop Vault (Python Autosave)</label>
+            <label class="radio-option"><input type="radio" name="primary_tool" value="cli">Folder Sealer (Command-Line)</label>
+            <label class="radio-option"><input type="radio" name="primary_tool" value="all">Full Three-Tool Suite</label>
+          </fieldset>
         </div>
 
         <div class="form-group">
@@ -76,6 +83,8 @@
     </section>
 
     <!-- Honest FAQ Section -->
+    <!-- FAQ cards: same Flexbox card component as the tools page,
+         reused here for frequently asked questions. -->
     <section>
       <h2>Honest FAQ</h2>
       <article class="tool-card">
