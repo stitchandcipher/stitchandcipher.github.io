@@ -1,6 +1,6 @@
 /* ==========================================================================
    Complete Shared External Stylesheet
-      Color Palette: Charcoal (#2F2F2F), Silver (#C0C0C0),
+   Color Palette: Charcoal (#2F2F2F), Silver (#C0C0C0),
                      Warm Taupe (#3C3630), Warm Tan (#C68B59),
                      Steel Blue (#7A9BB5), Off-White (#F2F0ED)
    ========================================================================== */
@@ -454,6 +454,12 @@
    .beta-form textarea:focus {
      border-color: var(--accent-steel);
      outline: none;
+   }
+
+   .beta-form select {
+     text-align-last: center;
+     -webkit-appearance: none;
+     appearance: none;
    }
 
    /* 13. Site Footer */
