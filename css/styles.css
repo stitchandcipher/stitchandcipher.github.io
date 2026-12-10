@@ -438,6 +438,14 @@
      text-align: center;
    }
 
+   /* Group caption for the radio fieldset: matches .beta-form label
+      styling so the question reads identically to the other prompts. */
+   .beta-form .group-label {
+     font-weight: 600;
+     color: var(--text-bright);
+     text-align: center;
+   }
+
    .beta-form input,
    .beta-form textarea {
      width: 100%;
