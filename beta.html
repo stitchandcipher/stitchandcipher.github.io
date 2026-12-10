@@ -53,10 +53,12 @@
         </div>
 
         <div class="form-group">
-          <label for="primary-tool">Which tool are you most interested in? *</label>
+          <span class="group-label">Which tool are you most interested in? *</span>
           <!-- Radio group: selectable text options instead of a dropdown,
                so every option renders as centered, browser-styled text
-               on all platforms (native select popups cannot be centered). -->
+               on all platforms (native select popups cannot be centered).
+               A span labels the group (a <label for> cannot point at a
+               fieldset; each option below has its own wrapping label). -->
           <fieldset class="radio-group" id="primary-tool">
             <legend class="visually-hidden">Choose one tool</legend>
             <label class="radio-option"><input type="radio" name="primary_tool" value="browser" required>Browser Vault (Zero-Install Web)</label>
