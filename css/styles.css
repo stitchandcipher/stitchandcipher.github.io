@@ -430,16 +430,16 @@
    }
 
    /* Steel-blue table variant */
-   table--info {
+   .table--info {
      border-color: var(--accent-steel-dim);
    }
 
-   table--info th,
-   table--info td {
+   .table--info th,
+   .table--info td {
      border-color: var(--accent-steel-dim);
    }
 
-   table--info thead th {
+   .table--info thead th {
      background-color: rgba(122, 155, 181, 0.15);
    }
 
@@ -558,7 +558,7 @@
      margin: -1px;
      padding: 0;
      overflow: hidden;
-     clip: rect(0 0 0 0);
+     clip-path: inset(50%);
      white-space: nowrap;
      border: 0;
    }
