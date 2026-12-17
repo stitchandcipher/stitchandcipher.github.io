@@ -17,7 +17,7 @@
     <!-- Responsive: content-driven @media (min-width: 48rem) breakpoint in css/styles.css switches nav and grid to wide layout -->
     <div class="brand">
       <a href="index.html" class="logo-link">
-        <img src="images/logo.png" alt="Napkin Vault logo" width="104" height="104">
+        <img src="images/logo.png" alt="Napkin Vault logo" width="233" height="261">
         <span>Napkin Vault</span>
       </a>
     </div>
@@ -82,6 +82,11 @@
           <button type="submit" class="btn-primary">Join Beta List</button>
         </div>
       </form>
+      <!-- Confirmation message revealed by js/script.js after a
+           valid submit; communicates what happens next. -->
+      <p id="beta-confirmation" class="beta-confirmation" role="status" aria-live="polite" hidden>
+        Request received. You are on the beta list; a single release invite will arrive by email when builds open. This form does not send data anywhere (offline demo).
+      </p>
     </section>
 
     <!-- Honest FAQ Section -->
