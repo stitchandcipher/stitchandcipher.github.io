@@ -17,7 +17,7 @@
     <!-- Tools page uses a Grid two-column layout: .tools-layout adds a sidebar column in css/styles.css -->
     <div class="brand">
       <a href="index.html" class="logo-link">
-        <img src="images/logo.png" alt="Napkin Vault logo" width="104" height="104">
+        <img src="images/logo.png" alt="Napkin Vault logo" width="233" height="261">
         <span>Napkin Vault</span>
       </a>
     </div>
@@ -36,7 +36,10 @@
     <div class="tools-main">
       <section>
         <h1>Three Tools, One Local-First Philosophy</h1>
-        <p>Every tool in the suite shares the same offline guarantee: your passphrase never leaves your device, and your data remains in portable files you control.</p>
+        <!-- Intro: states the suite-wide encryption standard
+             (PBKDF2-HMAC-SHA256, 600,000 iterations; AES-256-GCM)
+             and portability guarantees shared by all three tools. -->
+        <p>Every tool in the suite shares the same offline guarantee: your passphrase never leaves your device, and your data remains in portable files you control. Whether you work in a browser, at a desktop writing desk, or in a terminal, encryption happens locally using standards-based primitives: PBKDF2-HMAC-SHA256 key derivation hardened with 600,000 iterations, and AES-256-GCM authenticated encryption. The resulting vault files travel wherever you do, on USB sticks, SSDs, or your own backup folders, with no accounts, no sync services, and no telemetry.</p>
       </section>
 
       <!-- Flexbox Row of Tool Cards -->
@@ -46,19 +49,19 @@
 <section class="card-row" aria-label="Suite Tools">
         <article class="tool-card">
           <h2>Browser Vault</h2>
-          <p>Runs locally inside any modern web browser with zero installation. Ideal for portable, quick encrypted notes on any device.</p>
+          <p>Runs locally inside any modern web browser with zero installation. The encrypted vault file you carry is the source of truth; browser storage only caches the sealed record while the vault is unlocked.</p>
           <p><span class="crypto-tag">Zero Install</span></p>
         </article>
 
         <article class="tool-card">
           <h2>Desktop Vault</h2>
-          <p>A dedicated Python desktop edition featuring automatic local saves and a distraction-free writing environment.</p>
+          <p>A dedicated Python desktop edition featuring automatic local saves and a distraction-free writing environment. Vault data stays in portable encrypted files you control.</p>
           <p><span class="crypto-tag">Local Autosave</span></p>
         </article>
 
         <article class="tool-card">
           <h2>Folder Sealer</h2>
-          <p>A lightweight command-line utility built to encrypt and seal entire project directories into single portable archives.</p>
+          <p>A lightweight command-line utility built to encrypt and seal entire project directories into single portable archives for USB or SSD deployment.</p>
           <p><span class="crypto-tag">CLI Workflow</span></p>
         </article>
       </section>
@@ -66,12 +69,15 @@
       <!-- Accessible Comparison Data Table -->
       <section>
         <h2>Tool Specification Comparison</h2>
-                <!-- Comparison table: platform, storage format, security model,
-             and primary use across the three tools. On narrow screens
-             this table scrolls horizontally inside its container instead
-             of stretching the page (see styles.css section 16). -->
+        <!-- Comparison table: platform, storage format, key derivation,
+             encryption, and primary use across the three tools. Crypto
+             rows list the concrete parameters (PBKDF2-HMAC-SHA256,
+             600,000 iterations; AES-256-GCM) used by every tool in the
+             suite. On narrow screens this table scrolls horizontally
+             inside its container instead of stretching the page
+             (see styles.css section 16). -->
 <table>
-          <caption>Comparison of platform, storage format, security model, and primary use across the three tools</caption>
+          <caption>Comparison of platform, storage format, security model, and primary use across the three tools (table scrolls sideways on small screens)</caption>
           <thead>
             <tr>
               <th scope="col">Feature</th>
@@ -95,15 +101,15 @@
             </tr>
             <tr>
               <th scope="row">Key Derivation</th>
-              <td>Memory-hard passphrase KDF</td>
-              <td>Memory-hard passphrase KDF</td>
-              <td>Memory-hard passphrase KDF</td>
+              <td>PBKDF2-HMAC-SHA256, 600,000 iterations</td>
+              <td>PBKDF2-HMAC-SHA256, 600,000 iterations</td>
+              <td>PBKDF2-HMAC-SHA256, 600,000 iterations</td>
             </tr>
             <tr>
               <th scope="row">Encryption</th>
-              <td>Authenticated symmetric</td>
-              <td>Authenticated symmetric</td>
-              <td>Authenticated symmetric</td>
+              <td>AES-256-GCM (authenticated)</td>
+              <td>AES-256-GCM (authenticated)</td>
+              <td>AES-256-GCM (authenticated)</td>
             </tr>
             <tr>
               <th scope="row">Best Use</th>
