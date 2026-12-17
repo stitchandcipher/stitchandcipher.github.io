@@ -20,7 +20,7 @@
     <div class="brand">
       <a href="index.html" class="logo-link">
         <!-- Updated to 104x104 so logo is clearly visible in the header -->
-        <img src="images/logo.png" alt="Napkin Vault logo" width="104" height="104">
+        <img src="images/logo.png" alt="Napkin Vault logo" width="233" height="261">
         <span>Napkin Vault</span>
       </a>
     </div>
@@ -52,6 +52,9 @@
         <button type="button" id="flow-toggle-btn" class="btn-toggle" aria-pressed="false">
           Switch to Cloud Model View
         </button>
+        <!-- Live region: announces the toggle state change to screen
+             readers (updated by js/script.js). -->
+        <p id="flow-status" class="visually-hidden" role="status" aria-live="polite"></p>
       </div>
 
       <!-- JS toggles the "is-cloud-mode" class on this container -->
