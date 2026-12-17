@@ -72,8 +72,7 @@
      text-align: center;
    }
 
-   code,
-   .crypto-tag {
+   code {
      display: inline-block;
      font-family: "Intel One Mono", monospace;
      background-color: var(--bg-charcoal);
@@ -82,6 +81,19 @@
      padding: 0.2rem 0.55rem;
      border-radius: 0.25rem;
      font-size: 0.9rem;
+   }
+
+   /* Tags render as plain accent text (no box, border, or button
+      background) so they read as labels, not clickable controls. */
+   .crypto-tag {
+     display: inline-block;
+     font-family: "Intel One Mono", monospace;
+     background-color: transparent;
+     color: var(--accent-tan);
+     border: none;
+     padding: 0.2rem 0;
+     font-size: 0.9rem;
+     letter-spacing: 0.04em;
    }
 
    /* 3. Links (Steel Blue) */
@@ -130,7 +142,10 @@
 
    .logo-link svg,
    .logo-link img {
-     height: 6.5rem;
+     /* Logo displays at 11.5rem, comfortably within the native
+        233px image data so it renders crisp, doubling the old
+        6.5rem size and giving the brand more prominence. */
+     height: 11.5rem;
      width: auto;
      transition: transform 0.25s ease, filter 0.25s ease;
    }
@@ -194,8 +209,7 @@
 
    /* 7. Buttons */
    .btn-toggle,
-   .btn-primary {
-     display: inline-block;
+   .btn-primary {     display: inline-block;
      margin: 0.35rem auto;
      background-color: var(--accent-tan);
      color: var(--text-dark);
@@ -206,6 +220,15 @@
      border-radius: 0.35rem;
      cursor: pointer;
      text-decoration: none;
+   }
+
+   /* Hero call-to-action row: flex with the same gap as the
+      contrast cards below, so the buttons are evenly spaced. */
+   .cta-row {
+     display: flex;
+     flex-wrap: wrap;
+     justify-content: center;
+     gap: 1.25rem;
    }
 
    .btn-toggle:hover,
@@ -286,6 +309,15 @@
    figure {
      margin: 1rem auto;
      text-align: center;
+   }
+
+   figure img {
+     /* Demo screenshot displays up to 56rem wide (within the native
+        1280px source) so the workspace visual is prominent enough
+        to break up the page's text sections. */
+     width: min(100%, 56rem);
+     margin-left: auto;
+     margin-right: auto;
    }
 
    figcaption {
@@ -531,6 +563,15 @@
      border: 0;
    }
 
+   /* Confirmation message shown after a valid beta form submit
+      (revealed by js/script.js). */
+   .beta-confirmation {
+     max-width: 36rem;
+     margin: 1rem auto 0;
+     font-weight: 600;
+     color: var(--accent-steel);
+   }
+
    /* 13. Site Footer */
    .site-footer {
      text-align: center;
@@ -560,7 +601,15 @@
 
      .tools-sidebar {
        grid-column: 2;
+       /* Sticky positioning: the release status panel stays in view
+          alongside the taller main column instead of hanging at the
+          top of the page with empty space below it. */
+       position: sticky;
+       top: 1.25rem;
+       align-self: start;
        background-color: var(--surface-taupe);
+       /* Steel-blue border distinguishes this panel as an
+          interactive call-to-action area. */
        border: 2px solid var(--accent-steel-dim);
        border-radius: 0.5rem;
        padding: 1.25rem;
@@ -585,16 +634,27 @@
 
    /* 16. Responsive behavior + table usability.
       Mobile table containment: ONLY the tools comparison table may
-      scroll sideways (overflow-x); it must not stretch the page grid
-      or push the header off-center on phones. Other tables wrap
-      text normally. Verified at 320 / 768 / 1280 px viewports. */
+      scroll sideways (overflow-x), and only below 48rem; desktop
+      viewports render the table full width with normal wrapping.
+      It must not stretch the page grid or push the header
+      off-center on phones. Other tables wrap text normally.
+      Verified at 320 / 768 / 1280 px viewports. */
    .tools-main {
      min-width: 0;
-     overflow-x: auto;
    }
 
-   .tools-main table {
-     display: block;
-     overflow-x: auto;
-     white-space: nowrap;
+   @media (max-width: 47.99rem) {
+     .tools-main table {
+       display: block;
+       overflow-x: auto;
+       white-space: nowrap;
+     }
+
+     /* Sticky Feature column: keeps the row label visible while
+        the table scrolls sideways on phones. */
+     .tools-main th[scope="row"] {
+       position: sticky;
+       left: 0;
+       background-color: var(--surface-taupe);
+     }
    }
